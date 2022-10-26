@@ -1,5 +1,9 @@
 # Splash Page
-![image](https://user-images.githubusercontent.com/60123981/197903715-281226c4-67e3-4f3e-8604-04b397c18900.png)
+![wireframe-main-splash-1](https://user-images.githubusercontent.com/60123981/197904605-9296da2a-ab69-4321-9f8b-44f7a254b198.png)
+
+
+![wireframe-main-splash-2](https://user-images.githubusercontent.com/60123981/197904612-0522bbc1-d083-474a-82a1-5528dbca6b60.png)
+
 
 # Main Page
 ![wireframe-main](https://user-images.githubusercontent.com/60123981/197904266-d1c17145-1f52-4c8e-9eeb-8532627c803d.png)
