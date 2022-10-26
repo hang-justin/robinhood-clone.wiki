@@ -13,12 +13,12 @@ All endpoints that require a current user to be logged in.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "Authentication required",
       "statusCode": 401
     }
-    ```
+```
 
 ### All endpoints that require proper authorization
 
@@ -32,12 +32,12 @@ correct role(s) or permission(s).
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "Forbidden",
       "statusCode": 403
     }
-    ```
+```
 
 ### Get the Current User
 
@@ -55,15 +55,16 @@ Returns the information about the current user that is logged in.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith"
+      "portfolio" :
     }
-    ```
+```
 
 ### Log In a User
 
@@ -78,12 +79,12 @@ information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "credential": "john.smith@gmail.com",
       "password": "secret password"
     }
-    ```
+```
 
 * Successful Response
   * Status Code: 200
@@ -91,7 +92,7 @@ information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "id": 1,
       "firstName": "John",
@@ -100,7 +101,7 @@ information.
       "username": "JohnSmith",
       "token": ""
     }
-    ```
+```
 
 * Error Response: Invalid credentials
   * Status Code: 401
@@ -108,12 +109,12 @@ information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "Invalid credentials",
       "statusCode": 401
     }
-    ```
+```
 
 * Error response: Body validation errors
   * Status Code: 400
@@ -121,7 +122,7 @@ information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "Validation error",
       "statusCode": 400,
@@ -130,7 +131,7 @@ information.
         "password": "Password is required"
       }
     }
-    ```
+```
 
 ### Sign Up a User
 
@@ -145,7 +146,7 @@ user's information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "firstName": "John",
       "lastName": "Smith",
@@ -153,7 +154,7 @@ user's information.
       "username": "JohnSmith",
       "password": "secret password"
     }
-    ```
+```
 
 * Successful Response
   * Status Code: 200
@@ -161,7 +162,7 @@ user's information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "id": 1,
       "firstName": "John",
@@ -170,7 +171,7 @@ user's information.
       "username": "JohnSmith",
       "token": ""
     }
-    ```
+```
 
 * Error response: User already exists with the specified email
   * Status Code: 403
@@ -178,7 +179,7 @@ user's information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "User already exists",
       "statusCode": 403,
@@ -186,7 +187,7 @@ user's information.
         "email": "User with that email already exists"
       }
     }
-    ```
+```
 
 * Error response: User already exists with the specified username
   * Status Code: 403
@@ -194,7 +195,7 @@ user's information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "User already exists",
       "statusCode": 403,
@@ -202,7 +203,7 @@ user's information.
         "username": "User with that username already exists"
       }
     }
-    ```
+```
 
 * Error response: Body validation errors
   * Status Code: 400
@@ -210,7 +211,7 @@ user's information.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
       "message": "Validation error",
       "statusCode": 400,
@@ -221,59 +222,16 @@ user's information.
         "lastName": "Last Name is required"
       }
     }
-    ```
+```
 
-## SERVERS
-### Get all Regular Servers associated by the Current User
-Returns all the regular servers associated with the current user.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/servers/regular/current
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Regular": [
-        {
-          "id": 1,
-          "ownerId": 1,
-          "name": "App Academy",
-          "imageUrl": "www.image.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        },
-      ]
-    }
-    ```
-* Error response: Couldn't find a Server with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Server couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Get all DM Servers owned by the Current User
-Returns all the DM servers associated with the current user.
+## Cryptocurrency
+### Get all cryptocurrencies prices based on user's account creation date
+Returns all cryptocurrencies and prices that the current user owns
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/servers/dm/current
+  * URL: /api/crypto/all
   * Body: none
 
 * Successful Response
@@ -282,339 +240,29 @@ Returns all the DM servers associated with the current user.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
-      "DMServers": [
+      "crypto": [
         {
-          "id": 1,
-          "ownerId": None, (userdata from redux store)
-          "name": "initiator-recipient",
-          "imageUrl": None,
-          "isDm":True,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        
-         "Users": [
-            {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith",
-            "email": "john.smith@gmail.com",
-            "username": "JohnSmith",
-            "profilePicUrl": "www.google.com"
-           }
-         ]
-       }
-      ]
-    }
-    ```
-
-### Get details of a single Regular Server from an id
-Return the details of a regular server specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/servers/<int:serverId>
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Regular": 
-        {
-          "id": 1,
-          "ownerId": 1
-          "name": "App Academy",
-          "imageUrl": "www.google.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        
-         "Users": [
-            {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith",
-            "email": "john.smith@gmail.com",
-            "username": "JohnSmith",
-            "profilePicUrl": "www.google.com"
-           }
-         ],
-         "Channels": [
-            {
-            "id": 1
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-           }
-         ]
-        }
-      }
-    ```
-
-
-
-### Create a Regular Server
-Creates and returns a new regular server.
-
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/servers/regular
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    
-        {
-          "ownerId": 1,
-          "name": "App Academy",
-          "imageUrl": "www.image.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        },
-
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-  ```json
-    
-        {
-          "id": 1,
-          "ownerId": 1,
-          "name": "App Academy",
-          "imageUrl": "www.image.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        },
-    ```
-
-
-### Edits a Regular Server
-Edits and returns an updated regular server.
-
-* Require Authentication: true
-* Request
-  * Method: PUT
-  * URL: /api/servers/regular/<int:serverId>
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    
-        {
-          "ownerId": 1,
-          "name": "App Academy",
-          "imageUrl": "www.image.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        },
-
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-  ```json
-    
-        {
-          "id": 1,
-          "ownerId": 1,
-          "name": "App Academy",
-          "imageUrl": "www.image.com",
-          "isDm":False,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        },
-    ```
-
-### Delete a Regular Server
-
-Deletes an existing regular server.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/servers/regular/<int:serverId>
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-* Error response: Couldn't find a Regular Server with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Server couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## CHANNELS
-
-### Get details of a single channel from an id
-Return the details of a channel specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/channels/<int:channelId>
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Channels": [
-            {
-            "id": 1
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-          
-          "Messages": [
-               {
-                "id": 1,
-                "serverId": 1,
-                "channelId": 1,
-                "userId": 1.
-                "body": "hi, there!"
-                "createdAt": "2021-11-19 20:39:36",
-                "updatedAt": "2021-11-19 20:39:36",
+          "id": bitcoin,
+          "prices": {
+               date: {
+                   date,
+                   price
                }
-            ]
-           }
-         ]
-        }
-      }
-    ```
-### Creates a Channel
-Creates and returns a new channel.
+          }
+        },
+      ]
+    }
+```
+
+### Get specific crypto data based on id
+Returns a specific cryptocurrency and returns its **historical** prices
 
 * Require Authentication: true
 * Request
-  * Method: POST
-  * URL: /api/channels
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-            {
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-            }
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-  ```json
-            {
-            "id": 1
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-            }
-    ```
-
-### Edits a Channel
-Edits and returns an updated channel.
-
-* Require Authentication: true
-* Request
-  * Method: PUT
-  * URL: /api/channels/<int:channelId>
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    
-            {
-            "id": 1
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-            }
-
-    ```
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-  ```json
-    
-            {
-            "id": 1
-            "name": "welcome",
-            "topic": "welcome message",
-            "isVoice": False,
-            "createdAt": "2021-11-19 20:39:36",
-            "updatedAt": "2021-11-19 20:39:36",
-            }
-    ```
-
-### Delete a Channel
-
-Deletes an existing channel.
-
-* Require Authentication: true
-* Require proper authorization: Channel must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/channels/<int:channelId>
+  * Method: GET
+  * URL: /api/crypto/{crypto_id}
   * Body: none
 
 * Successful Response
@@ -623,24 +271,310 @@ Deletes an existing channel.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
+```json
+	{
+		"id": "bitcoin",
+        "prices" : [
+	        timestamp,
+			price
+			]
+		"last_updated": "2021-11-19 20:39:36",
     }
-    ```
+```
 
-* Error response: Couldn't find a channel with the specified id
+## Portfolio
+### Get current user's portfolio
+Return all of the assets owned in the current_user's portfolio.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/portfolio
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	[
+		{
+			"coin_id":  bitcoin,
+			"qty" 5,
+		},
+	]
+```
+
+
+
+### Post an asset in current user's portfolio
+Buy an asset that the current user doesn't have yet
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/portfolio/buy/{crypto_id}
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "crypto_id": bitcoin,
+          "qty": 1,
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "crypto_id": bitcoin,
+          "qty": 1,
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+
+
+### Update an asset in current user's portfolio
+Edits and returns an asset in the user's portfolio.
+Buying : This route is used when the current_user buys more of an asset that current_user already owns.
+Selling: This route is used when the current_user sells less than the total qty of the asset that the current_user has.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/portfolio/{transaction_type}/{crypto_id}
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "crypto_id": bitcoin,
+          "qty": 1,
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "crypto_id": bitcoin,
+          "qty": 1,
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+
+### Delete an asset in the current_user's portfolio
+Deletes an asset in the current user's portfolio.
+This route is used when the current_user decides to sell all of an asset
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: /api/servers/regular/<int:serverId>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "crypto_id": bitcoin,
+          "qty": 1,
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+
+* Error response: Asset not found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
-      "message": "Channel couldn't be found",
+      "message": "No asset could be found",
       "statusCode": 404
     }
-    ```
+ ```
+
+## Watchlist
+### Get all watchlist by current user 
+Return all watchlists created by the user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/watchlist
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	[
+		{
+			"id": 1
+			"name": "My coins",
+			"coins": [
+				"coin_id": bitcoin,
+				],
+		},
+	]
+```
+
+### Post a watchlist
+Create a new watchlist
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/watchlist
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "name": "My new list",
+	 }
+```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "id": 1,
+	      "name": "My new list",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+	 }
+```
 
 
+### Edit item in watchlist
+Edit an item in the watchlist
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/watchlist/{watchlist_id}/{coin_id}
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "watchlist_id": 1,
+	      "add": true,
+	      "remove": false
+          "coin_id": "bitcoin"
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "watchlist_id": 1,
+          "watchlist_name": "My new list",
+          "coins": [
+		          {
+			          "coin_id": "bitcoin"
+			      },
+		      ],
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36",
+	 }
+```
+
+### Delete a watchlist
+Deletes a watchlist
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: /api/watchlist/{watchlist_id}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	 {
+	      "watchlist_id": 1,
+          "watchlist_name": "My new list",
+          "createdAt": "2021-11-19 20:39:36",
+	 }
+```
+
+* Error response: Watchlist not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+    {
+      "message": "No watchlist could be found",
+      "statusCode": 404
+    }
+ ```
+
+
+## Transactions
+### Get all transactions by current user 
+Return all transactions created by the user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/transactions
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+```json
+	[
+		{
+			"id": 1
+			"coin_id": "bitcoin",
+			"price": 3.50
+			"createdAt": "2021-11-19 20:39:36",
+		},
+	]
+```
