@@ -17,6 +17,7 @@
 * Users can delete an entire watchlist
 
 # Future Implementations
+* Search bar
 * News articles
 * Stocks
 * Stock Categories
