@@ -7,3 +7,6 @@
 
 # Main Page
 ![wireframe-main](https://user-images.githubusercontent.com/60123981/197904266-d1c17145-1f52-4c8e-9eeb-8532627c803d.png)
+
+
+![wireframe-main](https://user-images.githubusercontent.com/60123981/197904894-81d76312-963e-4dc5-8bfa-14bfbc99618f.png)
