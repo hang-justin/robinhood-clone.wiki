@@ -10,3 +10,6 @@
 
 
 ![wireframe-main](https://user-images.githubusercontent.com/60123981/197904894-81d76312-963e-4dc5-8bfa-14bfbc99618f.png)
+
+# Asset detail
+![asset-detail](https://user-images.githubusercontent.com/60123981/197905047-40e759c4-3b5b-4944-a8f3-3f5e5ce9e203.png)
