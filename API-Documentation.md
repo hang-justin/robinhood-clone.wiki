@@ -244,11 +244,11 @@ Returns all cryptocurrencies and prices that the current user owns
     {
       "crypto": [
         {
-          "id": bitcoin,
+          "id": "bitcoin",
           "prices": {
-               date: {
-                   date,
-                   price
+               "date": {
+                   "date": "2021-11-19 20:39:36",
+                   "price": 3.50
                }
           }
         },
@@ -275,8 +275,8 @@ Returns a specific cryptocurrency and returns its **historical** prices
 	{
 		"id": "bitcoin",
         "prices" : [
-	        timestamp,
-			price
+	        "date": "2021-11-19 20:39:36",
+			"price": 3.50
 			]
 		"last_updated": "2021-11-19 20:39:36",
     }
@@ -301,7 +301,7 @@ Return all of the assets owned in the current_user's portfolio.
 ```json
 	[
 		{
-			"coin_id":  bitcoin,
+			"coin_id":  "bitcoin",
 			"qty" 5,
 		},
 	]
@@ -322,7 +322,7 @@ Buy an asset that the current user doesn't have yet
 
 ```json
 	 {
-	      "crypto_id": bitcoin,
+	      "crypto_id": "bitcoin",
           "qty": 1,
           "createdAt": "2021-11-19 20:39:36",
 	 }
@@ -336,7 +336,7 @@ Buy an asset that the current user doesn't have yet
 
 ```json
 	 {
-	      "crypto_id": bitcoin,
+	      "crypto_id": "bitcoin",
           "qty": 1,
           "createdAt": "2021-11-19 20:39:36",
 	 }
@@ -358,7 +358,7 @@ Selling: This route is used when the current_user sells less than the total qty 
 
 ```json
 	 {
-	      "crypto_id": bitcoin,
+	      "crypto_id": "bitcoin",
           "qty": 1,
           "createdAt": "2021-11-19 20:39:36",
 	 }
@@ -371,7 +371,7 @@ Selling: This route is used when the current_user sells less than the total qty 
 
 ```json
 	 {
-	      "crypto_id": bitcoin,
+	      "crypto_id": "bitcoin",
           "qty": 1,
           "createdAt": "2021-11-19 20:39:36",
 	 }
@@ -384,7 +384,7 @@ This route is used when the current_user decides to sell all of an asset
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * URL: /api/servers/regular/<int:serverId>
+  * URL: /api/portfolio
   * Body: none
 
 * Successful Response
@@ -395,8 +395,7 @@ This route is used when the current_user decides to sell all of an asset
 
 ```json
 	 {
-	      "crypto_id": bitcoin,
-          "qty": 1,
+	      "crypto_id": "bitcoin",
           "createdAt": "2021-11-19 20:39:36",
 	 }
 ```
@@ -436,7 +435,7 @@ Return all watchlists created by the user
 			"id": 1
 			"name": "My coins",
 			"coins": [
-				"coin_id": bitcoin,
+				"coin_id": "bitcoin",
 				],
 		},
 	]
