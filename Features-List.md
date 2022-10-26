@@ -15,3 +15,8 @@
 * Users can create new watchlists of coins
 * Users can update their watchlists by adding/removing coins
 * Users can delete an entire watchlist
+
+# Future Implementations
+* News articles
+* Stocks
+* Categories
