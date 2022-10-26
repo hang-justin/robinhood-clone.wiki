@@ -19,4 +19,4 @@
 # Future Implementations
 * News articles
 * Stocks
-* Categories
+* Stock Categories
