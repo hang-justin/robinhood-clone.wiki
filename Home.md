@@ -1,3 +1,3 @@
 Welcome to the robinhood-clone wiki!
 
-This Robinhood clone's primary trading asset will revolve around cryptocurrencies with stock implementation to come in the future.
+This Robinhood clone's sole trading asset will be cryptocurrencies with stock implementation to come in the future.
